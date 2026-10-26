@@ -1205,6 +1205,7 @@ function renderGym(seg) {
 function renderGymHome() {
   const baseRows = WORKOUT_ORDER_BASE.map((id) => workoutRow(id, false)).join("");
   const extRows = WORKOUT_ORDER_EXT.map((id) => workoutRow(id, true)).join("");
+  const mobilityRows = WORKOUT_ORDER_MOBILITY.map((id) => workoutRow(id, false)).join("");
 
   return `
     <div class="screen screen--gym">
@@ -1215,6 +1216,9 @@ function renderGymHome() {
 
         <div class="group-label">Base · 3 días + natación</div>
         <div class="workout-list">${baseRows}</div>
+
+        <div class="group-label">Movilidad</div>
+        <div class="workout-list">${mobilityRows}</div>
 
         <div class="group-label">Extensión · para semanas chill</div>
         <div class="workout-list">${extRows}</div>
@@ -1284,7 +1288,9 @@ function renderWorkout(id) {
   const exCards = w.exercises
     .map((exItem, idx) => {
       const def = EXERCISES[exItem.slug];
-      const scheme = `${exItem.sets}×${exItem.reps}${exItem.rir !== "—" ? " · RIR " + exItem.rir : ""}`;
+      const scheme = exItem.dose || `${exItem.sets}×${exItem.reps}${exItem.rir !== "—" ? " · RIR " + exItem.rir : ""}`;
+      const sectionLabel = exItem.section ? `<div class="group-label">${exItem.section}</div>` : "";
+      const doseDesc = exItem.dose && def.detail ? `<div class="ex-circuit-desc">${def.detail}</div>` : "";
 
       // Ejercicios de circuito (con fotos): número + nombre + reps en
       // grande + descripción + las dos fotos reales, en vez de la
@@ -1304,18 +1310,24 @@ function renderWorkout(id) {
 
       if (!exItem.trackWeight) {
         return `
+          ${sectionLabel}
           <div class="exercise-card no-weight-card">
             ${
               circuitHead ||
               `<div class="ex-head">
                 <div class="ex-name">${def.name}</div>
-                <div class="ex-scheme">${exItem.sets}×${exItem.reps}</div>
-              </div>`
+                <div class="ex-scheme">${exItem.dose || `${exItem.sets}×${exItem.reps}`}</div>
+              </div>
+              ${doseDesc}`
             }
-            <div class="ex-actions">
+            ${
+              exItem.rest
+                ? `<div class="ex-actions">
               <span></span>
               ${restChip(exItem.slug, exItem.rest)}
-            </div>
+            </div>`
+                : ""
+            }
           </div>
         `;
       }
@@ -1329,19 +1341,21 @@ function renderWorkout(id) {
       const historyLine = history.length > 1 ? history.join(" → ") : "";
 
       return `
+        ${sectionLabel}
         <div class="exercise-card">
           ${
             circuitHead ||
             `<div class="ex-head">
               <div class="ex-name">${def.name}</div>
               <div class="ex-scheme">${scheme}</div>
-            </div>`
+            </div>
+            ${doseDesc}`
           }
           <div class="ex-last">${lastLine}</div>
           ${historyLine ? `<div class="ex-history">${historyLine}</div>` : ""}
           <div class="ex-actions">
             <button class="weight-btn" data-action="add-weight" data-slug="${exItem.slug}">+ Añadir peso</button>
-            ${restChip(exItem.slug, exItem.rest)}
+            ${exItem.rest ? restChip(exItem.slug, exItem.rest) : ""}
           </div>
         </div>
       `;

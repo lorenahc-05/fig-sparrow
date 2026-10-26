@@ -613,6 +613,14 @@ const EXERCISES = {
   "seesaw-rows":                { name: "Seesaw rows", detail: "remo alterno tipo balancín, torso inclinado" },
   "curtsy-lunge-estatica":        { name: "Static curtsy lunge", detail: "zancada cruzada (curtsy) sin desplazarte, peso moderado" },
   "elevacion-frontal":            { name: "Front raise", detail: "elevación frontal con mancuernas hasta la altura del hombro" },
+  "rodilla-pared-tobillo":    { name: "Rodilla a la pared (tobillo)", detail: "la rodilla pasa por encima de los dedos sin levantar el talón", bodyweight: true },
+  "cadera-90-90":                { name: "90/90 de cadera", detail: "sentada en el suelo, pasar las rodillas de un lado a otro con control", bodyweight: true },
+  "sentadilla-profunda-agarrada": { name: "Sentadilla profunda agarrada", detail: "agarrada a una polea, un rack o un TRX; bajar todo lo posible y quedarse abajo", bodyweight: true },
+  "goblet-talones-elevados":    { name: "Sentadilla goblet con talones elevados", detail: "talones sobre discos o una cuña, mancuerna ligera, bajada lenta hasta el fondo" },
+  "cuclilla-puntas":            { name: "Cuclilla sobre puntas", detail: "talones levantados, peso en los metatarsos", bodyweight: true },
+  "balanceo-peso-pies":        { name: "Balanceo de peso pie a pie", detail: "desde la cuclilla sobre puntas, todavía agarrada", bodyweight: true },
+  "pasos-pato":                { name: "Pasos de pato con apoyo", detail: "soltando una mano", bodyweight: true },
+  "gemelo-desde-cuclilla":    { name: "Elevaciones de gemelo desde la cuclilla", detail: "subir y bajar unos centímetros sin salir de la cuclilla", bodyweight: true },
 };
 
 function ex(slug, sets, reps, rir, rest, opts) {
@@ -701,6 +709,23 @@ const WORKOUTS = {
       }),
     ],
   },
+  "duckwalk": {
+    id: "duckwalk",
+    group: "movilidad",
+    name: "Duckwalk",
+    subtitle: "Calentamiento de piernas + práctica casi diaria",
+    warmup: "Calentamiento antes de piernas en el gym (8–10 min) · práctica de 5 min, casi diaria, agarrada al marco de una puerta",
+    exercises: [
+      ex("rodilla-pared-tobillo", 1, "10 / pierna", "—", "", { section: "Calentamiento antes de piernas · gym, 8–10 min", dose: "10 balanceos lentos / pierna" }),
+      ex("cadera-90-90", 1, "8–10", "—", "", { dose: "8–10 cambios" }),
+      ex("sentadilla-profunda-agarrada", 1, "2 min", "—", "", { dose: "2 min acumulados en tramos de 20–40 s" }),
+      ex("goblet-talones-elevados", 2, "8", "—", "", { dose: "2×8" }),
+      ex("cuclilla-puntas", 3, "20–30 s", "—", "", { section: "Práctica · 5 min, casi diaria, agarrada al marco de una puerta", dose: "3×20–30 s" }),
+      ex("balanceo-peso-pies", 3, "20–30 s", "—", "", { dose: "3×20–30 s" }),
+      ex("pasos-pato", 1, "3–4 pasos", "—", "", { dose: "3–4 pasos" }),
+      ex("gemelo-desde-cuclilla", 2, "8–10", "—", "", { dose: "2×8–10" }),
+    ],
+  },
   "natacion": {
     id: "natacion",
     group: "base",
@@ -740,6 +765,7 @@ const WORKOUTS = {
 
 const WORKOUT_ORDER_BASE = ["pierna-a", "tren-superior", "pierna-b", "full-body-sculpt", "natacion"];
 const WORKOUT_ORDER_EXT = ["full-body-a", "full-body-b"];
+const WORKOUT_ORDER_MOBILITY = ["duckwalk"];
 
 const PROGRESSION_NOTE =
   "Progresión doble: al llegar al límite superior del rango de reps en todas las series con el RIR objetivo y buena técnica, sube la carga y vuelve al límite inferior del rango.";
