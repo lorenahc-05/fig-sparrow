@@ -329,6 +329,93 @@ a, .link { color: inherit; text-decoration: none; }
   cursor: pointer;
 }
 
+/* ---------- SOS: botón, mazo de cartas y receta paso a paso ---------- */
+
+.sos-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--garnet);
+  text-align: left;
+  cursor: pointer;
+}
+.sos-btn strong { display: block; font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: 0.04em; }
+.sos-btn small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+.sos-btn .arrow { font-size: 20px; font-weight: 800; }
+
+.sos-deck { position: relative; margin: 8px 12px 34px; }
+.sos-deck::before, .sos-deck::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--border-w) solid var(--yellow);
+  border-radius: 18px;
+  background: var(--oliva-comidas);
+}
+.sos-deck::before { transform: translateY(14px) rotate(4deg); opacity: 0.4; }
+.sos-deck::after { transform: translateY(7px) rotate(-3deg); opacity: 0.65; }
+
+.sos-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-height: 340px;
+  padding: 22px;
+  border: none;
+  border-radius: 18px;
+  background: var(--yellow);
+  color: #4a4930;
+  text-align: left;
+  cursor: pointer;
+}
+.sos-card-count { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; }
+.sos-card-title { font-size: 32px; font-weight: 800; line-height: 1.02; text-transform: uppercase; }
+.sos-card-stats { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+.sos-card-cta { align-self: stretch; text-align: center; padding: 13px; border-radius: 999px; background: #4a4930; color: var(--yellow); font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.sos-arrows { display: flex; justify-content: center; gap: 28px; }
+.sos-arrows button, .sos-prev {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  border-radius: 50%;
+  border: var(--border-w) solid var(--yellow);
+  background: none;
+  color: inherit;
+  font-size: 24px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sos-progress { height: 4px; background: rgba(234, 228, 0, 0.2); margin-bottom: 22px; }
+.sos-progress div { height: 100%; background: var(--yellow); }
+.sos-step { min-height: 200px; font-size: 28px; font-weight: 800; line-height: 1.22; }
+.sos-step-nav { display: flex; gap: 12px; align-items: center; margin-top: 24px; }
+.sos-next {
+  flex: 1;
+  height: 60px;
+  border: none;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #4a4930;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
 /* ---------- botón menú semanal en reparto del día ---------- */
 
 .menu-semanal-btn {

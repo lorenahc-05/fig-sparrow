@@ -27,6 +27,7 @@ function todayDateKey() {
 }
 
 let calcState = { date: todayDateKey() }; // estado de la pantalla "Calculadora de kcal" (día visible)
+let sosState = { slot: null, card: 0, recipeId: null, step: 0 }; // estado del SOS (carta visible y paso)
 let plateState = null; // estado del plato en construcción (calculadora por ingredientes)
 let plateSelection = null; // producto elegido en el buscador de la fila de añadir (guardado o de Mercadona)
 let plateSuggestionsData = []; // última lista de sugerencias renderizada, para poder pincharlas por índice
@@ -205,6 +206,7 @@ function renderComidas(seg) {
 
   if (!mealKey) return renderMealHome();
   if (mealKey === "menu") return renderMenuSemanal();
+  if (mealKey === "sos") return sub ? renderSosRecipe(sub) : renderSosDeck();
   if (mealKey === "calculadora") return renderCalculadora(sub);
   if (!MEAL_DEFS[mealKey]) return renderMealHome();
 
@@ -248,6 +250,9 @@ function renderMealHome() {
       <div class="content">
         <div class="h1">Reparto<br>del día</div>
         <div class="meta-row"><span>//${MEAL_TOTAL_TARGET}</span><span>//${PROTEIN_TARGET}</span></div>
+        <button class="sos-btn" data-action="nav" data-href="#/comidas/sos">
+          <span><strong>SOS</strong><small>No quiero pensar</small></span><span class="arrow">→</span>
+        </button>
         <div class="meal-list">
           ${rows}
           <div class="total-row"><span>Total</span><span>${MEAL_TOTAL}</span></div>
@@ -428,6 +433,112 @@ function renderIdeaForm(mealKey, ideaId) {
 
         <button class="btn-primary-pill" data-action="save-idea">Guardar</button>
         ${!isNew ? `<button class="btn-text-danger" data-action="delete-idea" data-meal="${mealKey}" data-id="${ideaId}">Eliminar idea</button>` : ""}
+      </div>
+      ${calcBar()}
+    </div>
+  `;
+}
+
+// ================================================================
+// SOS — mazo de cartas según la hora y receta paso a paso
+// ================================================================
+
+function currentSosSlot() {
+  const hour = new Date().getHours();
+  // antes de la primera franja (00:00 – 03:00) seguimos en la cena
+  return [...SOS_SLOTS].reverse().find((s) => hour >= s.from) || SOS_SLOTS[SOS_SLOTS.length - 1];
+}
+
+function renderSosDeck() {
+  const slot = currentSosSlot();
+  const recipes = SOS_RECIPES[slot.key] || [];
+  if (sosState.slot !== slot.key) sosState = { slot: slot.key, card: 0, recipeId: null, step: 0 };
+  sosState.recipeId = null; // al volver al mazo, la receta empieza de cero
+
+  const total = recipes.length;
+  const idx = total ? sosState.card % total : 0;
+  const recipe = recipes[idx];
+
+  const body = recipe
+    ? `<div class="sos-deck">
+         <button class="sos-card" data-action="nav" data-href="#/comidas/sos/${recipe.id}">
+           <span class="sos-card-count">${idx + 1} / ${total}</span>
+           <span class="sos-card-title">${escapeHtml(recipe.name)}</span>
+           <span class="sos-card-stats">${recipe.minutes} MIN · ${recipe.kcal} KCAL · ${fmtNum(recipe.protein)} G PROTEÍNA</span>
+           <span class="sos-card-cta">Hacer esta →</span>
+         </button>
+       </div>
+       <div class="sos-arrows">
+         <button data-action="sos-card" data-delta="-1" aria-label="Carta anterior">←</button>
+         <button data-action="sos-card" data-delta="1" aria-label="Carta siguiente">→</button>
+       </div>`
+    : `<div class="empty-state">Todavía no hay recetas SOS para esta franja.</div>`;
+
+  return `
+    <div class="screen screen--comidas">
+      <div class="topbar">
+        <button data-action="nav" data-href="#/comidas">← Reparto del día</button>
+        <span></span>
+      </div>
+      <div class="content">
+        <div class="h1">SOS</div>
+        <div class="meta-row"><span>//${slot.label.toUpperCase()}</span><span>//${slot.hours}</span></div>
+        ${body}
+      </div>
+      ${calcBar()}
+    </div>
+  `;
+}
+
+// Se busca en todas las franjas: si cambia la hora mientras cocinas,
+// la receta abierta no desaparece.
+function findSosRecipe(id) {
+  return Object.values(SOS_RECIPES)
+    .flat()
+    .find((r) => r.id === id);
+}
+
+function renderSosRecipe(recipeId) {
+  const recipe = findSosRecipe(recipeId);
+  if (!recipe) return renderSosDeck();
+  if (sosState.recipeId !== recipeId) {
+    sosState.recipeId = recipeId;
+    sosState.step = 0;
+  }
+
+  // paso 0 = sacar ingredientes; 1..n = pasos de la receta
+  const step = sosState.step;
+  const total = recipe.steps.length;
+  const isLast = step === total;
+
+  const body =
+    step === 0
+      ? `<div class="section-label">//Primero saca esto</div>
+         <div class="ingredient-list">${recipe.ingredients
+           .map((i) => `<div class="ingredient-row"><span>${escapeHtml(i.name)}</span><span class="amt">${escapeHtml(i.amount || "")}</span></div>`)
+           .join("")}</div>`
+      : `<div class="section-label">//Paso ${step} de ${total}</div>
+         <div class="sos-step">${escapeHtml(recipe.steps[step - 1])}</div>`;
+
+  const next = isLast
+    ? `<button class="sos-next" data-action="nav" data-href="#/comidas">¡Hecho!</button>`
+    : `<button class="sos-next" data-action="sos-step" data-delta="1">${step === 0 ? "Empezar" : "Siguiente"} →</button>`;
+
+  return `
+    <div class="screen screen--comidas">
+      <div class="topbar">
+        <button data-action="nav" data-href="#/comidas/sos">← Otra carta</button>
+        <span></span>
+      </div>
+      <div class="content">
+        <div class="h1" style="font-size:30px;">${escapeHtml(recipe.name)}</div>
+        <div class="meta-row"><span>//${recipe.minutes} MIN</span><span>//${recipe.kcal} KCAL · ${fmtNum(recipe.protein)} G P</span></div>
+        <div class="sos-progress"><div style="width:${(step / total) * 100}%"></div></div>
+        ${body}
+        <div class="sos-step-nav">
+          ${step > 0 ? `<button class="sos-prev" data-action="sos-step" data-delta="-1" aria-label="Paso anterior">←</button>` : ""}
+          ${next}
+        </div>
       </div>
       ${calcBar()}
     </div>
@@ -1923,6 +2034,16 @@ document.addEventListener("click", (e) => {
       navigate(`#/comidas/${t.dataset.meal}`);
       break;
     }
+    case "sos-card": {
+      const total = (SOS_RECIPES[sosState.slot] || []).length;
+      if (total) sosState.card = (sosState.card + parseInt(t.dataset.delta, 10) + total) % total;
+      appEl.innerHTML = renderSosDeck();
+      break;
+    }
+    case "sos-step":
+      sosState.step += parseInt(t.dataset.delta, 10);
+      appEl.innerHTML = renderSosRecipe(sosState.recipeId);
+      break;
     case "menu-select-day":
       menuState.day = parseInt(t.dataset.day, 10);
       appEl.innerHTML = renderMenuSemanal();

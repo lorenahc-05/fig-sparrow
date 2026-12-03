@@ -4,13 +4,14 @@
 // momento y actualiza esa caché en segundo plano en cada petición.
 // ============================================================
 
-const CACHE_NAME = "figsparrow-v1";
+const CACHE_NAME = "figsparrow-v2";
 
 const APP_SHELL = [
   "./",
   "index.html",
   "style.css",
   "data.js",
+  "sos-data.js",
   "store.js",
   "sync-config.js",
   "sync.js",
