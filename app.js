@@ -28,6 +28,7 @@ function todayDateKey() {
 
 let calcState = { date: todayDateKey() }; // estado de la pantalla "Calculadora de kcal" (día visible)
 let sosState = { slot: null, card: 0, recipeId: null, step: 0 }; // estado del SOS (carta visible y paso)
+let borrachState = { card: 0 }; // carta visible del SOS borrachera
 let plateState = null; // estado del plato en construcción (calculadora por ingredientes)
 let plateSelection = null; // producto elegido en el buscador de la fila de añadir (guardado o de Mercadona)
 let plateSuggestionsData = []; // última lista de sugerencias renderizada, para poder pincharlas por índice
@@ -207,6 +208,7 @@ function renderComidas(seg) {
   if (!mealKey) return renderMealHome();
   if (mealKey === "menu") return renderMenuSemanal();
   if (mealKey === "sos") return sub ? renderSosRecipe(sub) : renderSosDeck();
+  if (mealKey === "borrachera") return renderBorrachera();
   if (mealKey === "calculadora") return renderCalculadora(sub);
   if (!MEAL_DEFS[mealKey]) return renderMealHome();
 
@@ -259,6 +261,9 @@ function renderMealHome() {
         </div>
         <button class="menu-semanal-btn" data-action="nav" data-href="#/comidas/menu">
           <span>Menú semanal</span><span class="arrow">→</span>
+        </button>
+        <button class="sos-borrachera-btn" data-action="nav" data-href="#/comidas/borrachera">
+          <span><strong>SOS</strong><small>Borrachera de carbohidrato</small></span><span class="arrow">→</span>
         </button>
       </div>
       ${calcBar()}
@@ -484,6 +489,39 @@ function renderSosDeck() {
         <div class="h1">SOS</div>
         <div class="meta-row"><span>//${slot.label.toUpperCase()}</span><span>//${slot.hours}</span></div>
         ${body}
+      </div>
+      ${calcBar()}
+    </div>
+  `;
+}
+
+// SOS aparte para la hinchazón tras comer mucho: mazo de cartas en
+// los colores de Gym (ver BORRACHERA_CARDS en sos-data.js).
+function renderBorrachera() {
+  const total = BORRACHERA_CARDS.length;
+  const idx = ((borrachState.card % total) + total) % total;
+  const card = BORRACHERA_CARDS[idx];
+
+  return `
+    <div class="screen screen--gym screen--borrachera">
+      <div class="topbar">
+        <button data-action="nav" data-href="#/comidas">← Reparto del día</button>
+        <span></span>
+      </div>
+      <div class="content">
+        <div class="h1">SOS</div>
+        <div class="meta-row"><span>//BORRACHERA DE CARBOHIDRATO</span><span>//COMIDA INCAPACITANTE</span></div>
+        <div class="sos-deck">
+          <div class="sos-card sos-card--borrachera">
+            <span class="sos-card-count">${idx + 1} / ${total}</span>
+            <span class="sos-card-title">${escapeHtml(card.label)}</span>
+            <span class="borrachera-text">${escapeHtml(card.text)}</span>
+          </div>
+        </div>
+        <div class="sos-arrows">
+          <button data-action="borrachera-card" data-delta="-1" aria-label="Carta anterior">←</button>
+          <button data-action="borrachera-card" data-delta="1" aria-label="Carta siguiente">→</button>
+        </div>
       </div>
       ${calcBar()}
     </div>
@@ -2040,6 +2078,10 @@ document.addEventListener("click", (e) => {
       appEl.innerHTML = renderSosDeck();
       break;
     }
+    case "borrachera-card":
+      borrachState.card += parseInt(t.dataset.delta, 10);
+      appEl.innerHTML = renderBorrachera();
+      break;
     case "sos-step":
       sosState.step += parseInt(t.dataset.delta, 10);
       appEl.innerHTML = renderSosRecipe(sosState.recipeId);

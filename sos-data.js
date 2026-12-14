@@ -16,6 +16,35 @@ const SOS_SLOTS = [
   { key: "cena",     label: "Cena",                from: 20, hours: "20:00 – 03:00" },
 ];
 
+// ------------------------------------------------------------
+// SOS BORRACHERA — para el momento de la hinchazón grande tras
+// comer mucho. No es de comida: son cartas con el lenguaje propio
+// ("borrachera de carbohidrato" / "comida incapacitante").
+// Se ve aparte, abajo de Reparto del día, con los colores de Gym.
+// ------------------------------------------------------------
+const BORRACHERA_CARDS = [
+  {
+    label: "El estado",
+    text: "Borrachera de carbohidrato. Parte médico: comida incapacitante, reposo relativo. No es tu cuerpo nuevo: es un estado y se pasa.",
+  },
+  {
+    label: "La regla de oro",
+    text: "Estando borracha no se decide nada. Ni insultos, ni “pues remato”, ni espejo, ni báscula. Lo que piensas ahora no vale.",
+  },
+  {
+    label: "El acto",
+    text: "Vaso de agua, zapatos y 10 minutos fuera. O recoger la mesa. Pero fuera del sofá.",
+  },
+  {
+    label: "El humor",
+    text: "“Hoy no firmo nada, estoy incapacitada.”  “Resaca de sal. Mañana desayuno normal.”  “Informe del día: sal, agua y mala educación.”",
+  },
+  {
+    label: "La resaca",
+    text: "Mañana: desayuno y comida normales. Sin compensar, sin saltarte nada y sin vergüenza. Dos días y se va.",
+  },
+];
+
 const SOS_RECIPES = {
   desayuno: [
     {

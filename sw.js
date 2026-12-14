@@ -4,7 +4,7 @@
 // momento y actualiza esa caché en segundo plano en cada petición.
 // ============================================================
 
-const CACHE_NAME = "figsparrow-v3";
+const CACHE_NAME = "figsparrow-v4";
 
 const APP_SHELL = [
   "./",
