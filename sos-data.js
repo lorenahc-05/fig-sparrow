@@ -77,6 +77,30 @@ const SOS_RECIPES = {
   ],
   comida: [
     {
+      id: "poke-edamame-atun",
+      name: "Poke de atún, edamame y queso de cabra",
+      minutes: 15,
+      kcal: 566,
+      protein: 41,
+      ingredients: [
+        { name: "Arroz blanco", amount: "50 g crudo · 175 kcal" },
+        { name: "Edamame", amount: "80 g sin vaina (160 g con vaina) · 116 kcal" },
+        { name: "Atún claro al natural", amount: "1 lata, 60 g escurrido · 61 kcal" },
+        { name: "Palitos de cangrejo", amount: "60 g (3 ud) · 57 kcal" },
+        { name: "Queso fresco de cabra", amount: "30 g · 79 kcal" },
+        { name: "Yogur natural (para la salsa)", amount: "60 g · 31 kcal" },
+        { name: "Sriracha mayo (para la salsa)", amount: "10 g · 47 kcal" },
+      ],
+      steps: [
+        "Cuece el arroz (50 g en crudo, unos 140 g ya cocido) y déjalo templar.",
+        "Cuece el edamame, pélalo y pesa 80 g de granos. Si lo pesas con vaina, 160 g.",
+        "Bate 60 g de yogur con 10 g de sriracha mayo: es la salsa.",
+        "Escurre el atún (60 g) y corta los 3 palitos de cangrejo en trozos.",
+        "Monta el bol: arroz abajo, y encima edamame, atún y cangrejo por zonas.",
+        "Desmenuza los 30 g de queso de cabra por encima y echa la salsa.",
+      ],
+    },
+    {
       id: "arroz-pollo-verduras",
       name: "Arroz con pollo y verduras",
       minutes: 15,
@@ -139,6 +163,25 @@ const SOS_RECIPES = {
     },
   ],
   merienda: [
+    {
+      id: "yogur-avena-huevo-manzana",
+      name: "Yogur con avena, huevo y manzana",
+      minutes: 12,
+      kcal: 323,
+      protein: 23,
+      ingredients: [
+        { name: "Yogur natural", amount: "1 pot, 120 g · 62 kcal" },
+        { name: "Avena", amount: "30 g · 111 kcal" },
+        { name: "Huevo cocido", amount: "1 ud · 72 kcal" },
+        { name: "Manzana", amount: "1 mediana, 150 g · 78 kcal" },
+      ],
+      steps: [
+        "Pon el huevo a cocer 10 min, pásalo por agua fría y pélalo.",
+        "Echa el yogur (120 g) en un bol y añade la avena (30 g).",
+        "Corta la manzana en dados o gajos y ponla encima.",
+        "Come el huevo aparte, con un poco de sal.",
+      ],
+    },
     {
       id: "tortitas-arroz-pavo",
       name: "Tortitas de arroz con queso y pavo",
