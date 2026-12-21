@@ -678,7 +678,6 @@ const WORKOUTS = {
     warmup: "5 min bici + movilidad de cadera",
     note: "Sin patada de glúteo en máquina (baja conexión mente-músculo). Nunca peso muerto convencional.",
     exercises: [
-      ex("rdl-mancuernas", 3, "10-12", "2-3", "90 s"),
       ex("curl-femoral", 3, "10-12", "2", "75 s"),
       ex("curl-femoral-sentado", 2, "10-12", "2", "75 s"),
       ex("hip-thrust-unilateral", 3, "10 / pierna", "2", "90 s"),
