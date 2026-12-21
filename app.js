@@ -1438,7 +1438,7 @@ function renderWorkout(id) {
     .map((exItem, idx) => {
       const def = EXERCISES[exItem.slug];
       const scheme = exItem.dose || `${exItem.sets}×${exItem.reps}${exItem.rir !== "—" ? " · RIR " + exItem.rir : ""}`;
-      const sectionLabel = exItem.section ? `<div class="group-label">${exItem.section}</div>` : "";
+      const sectionLabel = exItem.section ? `<div class="group-label${exItem.divider ? " ex-divider" : ""}">${exItem.section}</div>` : "";
       const doseDesc = exItem.dose && def.detail ? `<div class="ex-circuit-desc">${def.detail}</div>` : "";
 
       // Ejercicios de circuito (con fotos): número + nombre + reps en
