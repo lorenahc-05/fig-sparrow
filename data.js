@@ -597,7 +597,8 @@ const EXERCISES = {
   "pull-through":                { name: "Cable pull-through", detail: "bisagra de cadera, sin carga lumbar" },
   "rdl-mancuernas":                { name: "Peso muerto rumano con mancuernas", detail: "bisagra de cadera, espalda neutra y rango controlado — no es el peso muerto convencional" },
   "remo-maquina":                { name: "Remo en máquina", detail: "con apoyo en pecho" },
-  "curl-femoral":                { name: "Curl femoral", detail: "tumbado o sentado" },
+  "curl-femoral":                { name: "Curl femoral", detail: "tumbado, lento" },
+  "curl-femoral-sentado":        { name: "Curl femoral sentado", detail: "isquios en posición estirada, bajada lenta" },
   "plancha-lateral":            { name: "Plancha lateral", detail: "", bodyweight: true },
   "extension-cuadriceps":        { name: "Extensión de cuádriceps", detail: "" },
   "plancha-deadbug":            { name: "Plancha / dead bug", detail: "", bodyweight: true },
@@ -679,6 +680,7 @@ const WORKOUTS = {
     exercises: [
       ex("rdl-mancuernas", 3, "10-12", "2-3", "90 s"),
       ex("curl-femoral", 3, "10-12", "2", "75 s"),
+      ex("curl-femoral-sentado", 2, "10-12", "2", "75 s"),
       ex("hip-thrust-unilateral", 3, "10 / pierna", "2", "90 s"),
       ex("abductores", 3, "12-15", "2", "60 s"),
       ex("plancha-lateral", 2, "30 s / lado", "—", "45 s"),
