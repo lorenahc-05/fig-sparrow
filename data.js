@@ -602,6 +602,15 @@ const EXERCISES = {
   "elevacion-lateral-polea":    { name: "Elevación lateral en polea", detail: "de lado a la polea baja, brazo lejano, hasta la altura del hombro" },
   "pajaros-inclinados":         { name: "Pájaros inclinados", detail: "deltoides posterior, torso inclinado y apoyado, peso ligero" },
   "rotacion-externa-polea":     { name: "Rotación externa en polea", detail: "codo pegado al costado, peso ligero, para el manguito rotador" },
+  "kb-rows":                    { name: "Kettlebell row", detail: "remo con la kettlebell en el suelo entre los pies: bisagra de cadera, espalda recta y tira de la kettlebell hacia el abdomen con las dos manos" },
+  "kb-cleans":                  { name: "Kettlebell clean", detail: "de entre las piernas a la posición de rack: la kettlebell sube pegada al cuerpo y queda apoyada a la altura del pecho" },
+  "kb-swings":                  { name: "Kettlebell swing", detail: "bisagra de cadera y empuje de glúteos: la kettlebell sube hasta la altura del pecho con los brazos estirados" },
+  "kb-goblet-squats":           { name: "Goblet squat con kettlebell", detail: "kettlebell agarrada por los cuernos contra el pecho, sentadilla profunda con el torso erguido" },
+  "kb-bicep-curls":             { name: "Curl de bíceps con kettlebell", detail: "de pie, kettlebell agarrada por los cuernos, codos pegados al cuerpo: sube hasta el pecho y baja controlado" },
+  "kb-tricep-extensions":       { name: "Extensión de tríceps con kettlebell", detail: "kettlebell sobre la cabeza, agarrada por los cuernos: dobla los codos para bajarla detrás de la cabeza y estira de nuevo, con los codos quietos" },
+  "kb-pullovers":               { name: "Pullover con kettlebell", detail: "de pie, kettlebell agarrada por los cuernos: llévala desde delante del pecho por encima de la cabeza y detrás de ella, y vuelve por el mismo camino" },
+  "kb-halos":                   { name: "Halos alternos con kettlebell", detail: "la kettlebell rodea la cabeza pegada al cuerpo; cambia el sentido de giro en cada repetición (10 en total)" },
+  "kb-push-ups":                { name: "Flexiones sobre la kettlebell", detail: "manos sobre el asa de la kettlebell, cuerpo en línea recta, pecho hasta casi tocar el asa", bodyweight: true },
   "plancha-lateral":            { name: "Plancha lateral", detail: "", bodyweight: true },
   "extension-cuadriceps":        { name: "Extensión de cuádriceps", detail: "" },
   "plancha-deadbug":            { name: "Plancha / dead bug", detail: "", bodyweight: true },
@@ -724,6 +733,43 @@ const WORKOUTS = {
       }),
     ],
   },
+  "circuito-kettlebell": {
+    id: "circuito-kettlebell",
+    group: "kettlebell",
+    name: "Circuito kettlebell",
+    subtitle: "1 kettlebell · 9 movimientos · sin descanso",
+    warmup: "5 min cardio suave + movilidad de cadera y hombro",
+    note: "Una sola kettlebell, 9 movimientos seguidos y sin descanso entre ellos: 5 repeticiones de cada uno, salvo los halos y las flexiones, que son 10. El vídeo no indica cuántas rondas hacer, así que elige tú cuántas y descansa al acabar cada una.<br><small>Capturas del vídeo de A.J. (@Beastlifts).</small>",
+    exercises: [
+      ex("kb-rows", 1, "5", "—", "", {
+        photos: ["assets/gym/circuito-kettlebell/kb-rows-1.jpg", "assets/gym/circuito-kettlebell/kb-rows-2.jpg"],
+      }),
+      ex("kb-cleans", 1, "5", "—", "", {
+        photos: ["assets/gym/circuito-kettlebell/kb-cleans-1.jpg", "assets/gym/circuito-kettlebell/kb-cleans-2.jpg"],
+      }),
+      ex("kb-swings", 1, "5", "—", "", {
+        photos: ["assets/gym/circuito-kettlebell/kb-swings-1.jpg", "assets/gym/circuito-kettlebell/kb-swings-2.jpg"],
+      }),
+      ex("kb-goblet-squats", 1, "5", "—", "", {
+        photos: ["assets/gym/circuito-kettlebell/kb-goblet-squats-1.jpg", "assets/gym/circuito-kettlebell/kb-goblet-squats-2.jpg"],
+      }),
+      ex("kb-bicep-curls", 1, "5", "—", "", {
+        photos: ["assets/gym/circuito-kettlebell/kb-bicep-curls-1.jpg", "assets/gym/circuito-kettlebell/kb-bicep-curls-2.jpg"],
+      }),
+      ex("kb-tricep-extensions", 1, "5", "—", "", {
+        photos: ["assets/gym/circuito-kettlebell/kb-tricep-extensions-1.jpg", "assets/gym/circuito-kettlebell/kb-tricep-extensions-2.jpg"],
+      }),
+      ex("kb-pullovers", 1, "5", "—", "", {
+        photos: ["assets/gym/circuito-kettlebell/kb-pullovers-1.jpg", "assets/gym/circuito-kettlebell/kb-pullovers-2.jpg"],
+      }),
+      ex("kb-halos", 1, "10", "—", "", {
+        photos: ["assets/gym/circuito-kettlebell/kb-halos-1.jpg", "assets/gym/circuito-kettlebell/kb-halos-2.jpg"],
+      }),
+      ex("kb-push-ups", 1, "10", "—", "", {
+        photos: ["assets/gym/circuito-kettlebell/kb-push-ups-1.jpg", "assets/gym/circuito-kettlebell/kb-push-ups-2.jpg"],
+      }),
+    ],
+  },
   "duckwalk": {
     id: "duckwalk",
     group: "movilidad",
@@ -781,6 +827,7 @@ const WORKOUTS = {
 const WORKOUT_ORDER_BASE = ["pierna-a", "tren-superior", "pierna-b", "full-body-sculpt", "natacion"];
 const WORKOUT_ORDER_EXT = ["full-body-a", "full-body-b"];
 const WORKOUT_ORDER_MOBILITY = ["duckwalk"];
+const WORKOUT_ORDER_KETTLEBELL = ["circuito-kettlebell"];
 
 const PROGRESSION_NOTE =
   "Progresión doble: al llegar al límite superior del rango de reps en todas las series con el RIR objetivo y buena técnica, sube la carga y vuelve al límite inferior del rango.";

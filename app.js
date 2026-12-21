@@ -1355,6 +1355,7 @@ function renderGymHome() {
   const baseRows = WORKOUT_ORDER_BASE.map((id) => workoutRow(id, false)).join("");
   const extRows = WORKOUT_ORDER_EXT.map((id) => workoutRow(id, true)).join("");
   const mobilityRows = WORKOUT_ORDER_MOBILITY.map((id) => workoutRow(id, false)).join("");
+  const kettlebellRows = WORKOUT_ORDER_KETTLEBELL.map((id) => workoutRow(id, false)).join("");
 
   return `
     <div class="screen screen--gym">
@@ -1368,6 +1369,9 @@ function renderGymHome() {
 
         <div class="group-label">Movilidad</div>
         <div class="workout-list">${mobilityRows}</div>
+
+        <div class="group-label">Kettlebell · en casa</div>
+        <div class="workout-list">${kettlebellRows}</div>
 
         <div class="group-label">Extensión · para semanas chill</div>
         <div class="workout-list">${extRows}</div>
